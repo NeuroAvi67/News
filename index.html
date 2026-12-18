@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="ORBIT INTELLIGENCE — browser-native, multi-source news discovery and source-transparent company research.">
+  <title>ORBIT INTELLIGENCE · Universal news & company intelligence</title>
+  <link rel="icon" href="./assets/orbit-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#/dashboard" aria-label="ORBIT Intelligence dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="7" fill="currentColor"/><ellipse cx="22" cy="22" rx="19" ry="9" transform="rotate(-35 22 22)" stroke="currentColor" stroke-width="1.5"/><ellipse cx="22" cy="22" rx="19" ry="9" transform="rotate(35 22 22)" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle cx="37" cy="12" r="2.5" fill="#62d6c5"/></svg>
+        </span>
+        <span class="brand-wordmark">ORBIT<span>INTELLIGENCE</span></span>
+      </a>
+      <div class="workspace-label"><span class="status-dot"></span> LOCAL WORKSPACE <span class="workspace-version">V.01</span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">INTELLIGENCE</div>
+        <a class="nav-item" href="#/dashboard" data-route="dashboard"><span data-icon="dashboard"></span><span>Dashboard</span></a>
+        <a class="nav-item" href="#/discover" data-route="discover"><span data-icon="compass"></span><span>Discover</span></a>
+        <a class="nav-item" href="#/company" data-route="company"><span data-icon="building"></span><span>Company research</span></a>
+        <a class="nav-item" href="#/trends" data-route="trends"><span data-icon="trend"></span><span>Trend discovery</span></a>
+        <div class="nav-label nav-label--second">YOUR LIBRARY</div>
+        <a class="nav-item" href="#/watchlist" data-route="watchlist"><span data-icon="layers"></span><span>Watchlists</span><span class="nav-count" id="watchlist-count">0</span></a>
+        <a class="nav-item" href="#/bookmarks" data-route="bookmarks"><span data-icon="bookmark"></span><span>Bookmarks</span><span class="nav-count" id="bookmark-count">0</span></a>
+        <a class="nav-item" href="#/sources" data-route="sources"><span data-icon="database"></span><span>Sources & settings</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span data-icon="shield"></span><div><strong>Private by design</strong><p>Your library stays in this browser.</p></div></div>
+        <button class="sidebar-theme" id="sidebar-theme" type="button"><span data-icon="moon"></span><span>Light theme</span></button>
+        <div class="sidebar-footer"><span class="status-dot"></span> BROWSER-NATIVE <span>·</span> NO API KEYS</div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <section class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation"><span data-icon="menu"></span></button>
+        <div class="topbar-search-wrap">
+          <form class="global-search" id="global-search-form" role="search">
+            <span class="search-icon" data-icon="search"></span>
+            <input id="global-search" name="q" type="search" placeholder="Search any company, topic, technology or person…" autocomplete="off" aria-label="Universal search" aria-autocomplete="list" aria-controls="search-suggestions">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden><span data-icon="close"></span></button>
+            <select id="search-mode" class="search-mode" aria-label="Search mode" title="Choose universal news or company research">
+              <option value="universal">Universal</option>
+              <option value="company">Company</option>
+            </select>
+            <button class="search-submit" type="submit"><span>Search</span><span data-icon="arrow"></span></button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-status" id="connection-status" title="Provider retrieval status"><span class="status-dot"></span><span id="connection-label">Connecting</span></div>
+          <button class="icon-button topbar-icon" id="refresh-button" type="button" aria-label="Refresh current view" title="Refresh current view"><span data-icon="refresh"></span></button>
+          <button class="icon-button topbar-icon theme-button" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span data-icon="sun"></span></button>
+          <div class="workspace-avatar" title="Local browser workspace">OI</div>
+        </div>
+      </header>
+
+      <main class="view-root" id="view-root" tabindex="-1">
+        <div class="initial-loader"><span class="loader-orbit"></span><div class="eyebrow">ORBIT INTELLIGENCE</div><h1>Opening your intelligence workspace</h1><p>Connecting to public sources. Cached results will remain available if a source is unavailable.</p></div>
+      </main>
+      <footer class="app-footer"><span>ORBIT / UNIVERSAL INTELLIGENCE</span><span>Headlines link to original publishers · Coverage volume ≠ business performance</span></footer>
+    </section>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#/dashboard" data-route="dashboard"><span data-icon="dashboard"></span><span>Home</span></a>
+    <a href="#/discover" data-route="discover"><span data-icon="compass"></span><span>Discover</span></a>
+    <a href="#/company" data-route="company"><span data-icon="building"></span><span>Research</span></a>
+    <a href="#/watchlist" data-route="watchlist"><span data-icon="layers"></span><span>Watchlist</span></a>
+    <a href="#/bookmarks" data-route="bookmarks"><span data-icon="bookmark"></span><span>Saved</span></a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/utils.js" defer></script>
+  <script src="./js/config.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/rss-parser.js" defer></script>
+  <script src="./js/search-engine.js" defer></script>
+  <script src="./js/filters.js" defer></script>
+  <script src="./js/providers.js" defer></script>
+  <script src="./js/aggregator.js" defer></script>
+  <script src="./js/company-intelligence.js" defer></script>
+  <script src="./js/trends.js" defer></script>
+  <script src="./js/charts.js" defer></script>
+  <script src="./js/ui-components.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

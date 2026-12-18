@@ -1,0 +1,97 @@
+{
+  "description": "ORBIT INTELLIGENCE provider catalog. This file contains source metadata only, never fabricated article results.",
+  "providers": [
+    {
+      "id": "gdelt",
+      "name": "GDELT DOC 2.0",
+      "type": "gdelt",
+      "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "access": "Public, keyless, rate-limited",
+      "notes": "Dynamic universal queries, article URLs, source domains and available timestamps."
+    },
+    {
+      "id": "sec-edgar",
+      "name": "SEC EDGAR",
+      "type": "sec",
+      "endpoint": "https://data.sec.gov/submissions/",
+      "access": "Public regulatory filings",
+      "notes": "Company ticker resolution followed by recent filing metadata in company research mode."
+    },
+    {
+      "id": "rss-techcrunch",
+      "name": "TechCrunch",
+      "type": "rss",
+      "feed": "https://techcrunch.com/feed/",
+      "category": "Technology"
+    },
+    {
+      "id": "rss-the-verge",
+      "name": "The Verge",
+      "type": "rss",
+      "feed": "https://www.theverge.com/rss/index.xml",
+      "category": "Technology"
+    },
+    {
+      "id": "rss-ars",
+      "name": "Ars Technica",
+      "type": "rss",
+      "feed": "https://feeds.arstechnica.com/arstechnica/index",
+      "category": "Technology"
+    },
+    {
+      "id": "rss-cnbc",
+      "name": "CNBC",
+      "type": "rss",
+      "feed": "https://www.cnbc.com/id/100003114/device_id/rss/rss.html",
+      "category": "Business"
+    },
+    {
+      "id": "rss-bbc-world",
+      "name": "BBC World",
+      "type": "rss",
+      "feed": "https://feeds.bbci.co.uk/world/rss.xml",
+      "category": "World"
+    },
+    {
+      "id": "rss-bbc-india",
+      "name": "BBC India",
+      "type": "rss",
+      "feed": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+      "category": "India"
+    },
+    {
+      "id": "rss-business-standard",
+      "name": "Business Standard",
+      "type": "rss",
+      "feed": "https://www.business-standard.com/rss/industry-217.rss",
+      "category": "India"
+    },
+    {
+      "id": "rss-aljazeera",
+      "name": "Al Jazeera",
+      "type": "rss",
+      "feed": "https://www.aljazeera.com/xml/rss/all.xml",
+      "category": "World"
+    },
+    {
+      "id": "rss-sciencedaily",
+      "name": "ScienceDaily",
+      "type": "rss",
+      "feed": "https://www.sciencedaily.com/rss/top/science.xml",
+      "category": "Science"
+    },
+    {
+      "id": "rss-startups",
+      "name": "TechCrunch Startups",
+      "type": "rss",
+      "feed": "https://techcrunch.com/category/startups/feed/",
+      "category": "Business"
+    }
+  ],
+  "officialCompanyFeeds": {
+    "apple": ["https://www.apple.com/newsroom/rss-feed.rss"],
+    "google": ["https://blog.google/feed/"],
+    "microsoft": ["https://blogs.microsoft.com/feed/"],
+    "nvidia": ["https://nvidianews.nvidia.com/releases.xml"]
+  }
+}

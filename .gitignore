@@ -1,0 +1,10 @@
+# Local tooling and generated files
+node_modules/
+.package-lock.json
+package-lock.json
+.DS_Store
+*.log
+
+# Optional local test artifacts
+coverage/
+.playwright/
